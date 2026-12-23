@@ -1,0 +1,15 @@
+FORMULARIO erdosproblemaday.com/submit — Problema 385
+Erdős problem number: 385
+What is this?: A verified partial result (a case, a bound, an exact value)
+Links: https://github.com/backlands420/erdos-385-430-sqrt-margin
+Name: backlands420
+Publish checkbox: marcado
+Email: (private field only)
+
+--- The write-up, or the gist ---
+Pointwise finite range for both questions of #385, far beyond the published exact range (5*10^11, Malek) and the 10^10 cover of report #430.
+Theorem (computer-assisted): F(n) - n >= 0.8*sqrt(n) for every integer 7,937,424,360 <= n <= 10^17 (sharp: fails at n = 7,937,424,359), and F(n) - n >= 0.7*sqrt(n) for every 790,192,478 <= n <= 10^17 (sharp at 790,192,477). Hence F(n) > n for every 267,680 < n <= 10^17; exactly 100 n in [5, 10^17] have F(n) <= n (all F(n) = n).
+Method: exact segmented lpf sieve for n <= 2*10^10 (reproduces the 100 exceptions, the decade minima of your report, and Malek's dyadic minima of (F(n)-n)/sqrt(n)); for [10^10, 10^17] a greedy chain of 3,855,386,657 semiprime certificates m = r*s < n, r <= s primes, with m + r - n >= 0.8*sqrt(n) checked at the right end of each block in exact integers (16y <= 25T^2); zero uncovered integers. A separately written checker (own sieve, different choice rule, binary-searched block ends, deterministic Miller-Rabin on every 4096th certificate) re-covers the same range. This is a pointwise check of Malek's almost-all theorem F(n) = n + (1-o(1))sqrt(n); it proves nothing for all large n (parity barrier).
+
+--- Which AI did what ---
+Claude (Anthropic, Opus 5.x via Claude Code) chose the problem, wrote the C programs (exact sieve, semiprime cover, independent checker) and the Python checks, and ran them (about 95 min on 4 cores for the cover). A second Claude instance reviewed the code blind (certificate implications, overflow up to 10^17, chunk boundaries) and found no error in the logic. The exact part was checked (by Claude) to reproduce every number published in reports #385/#430 and by Malek. No human has refereed it.
