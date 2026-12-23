@@ -40,6 +40,7 @@ Part 1 is a pointwise version, on a long finite range, of Malek's almost-all the
 * **Independent re-verification** (`checks/check.c`): separately written, own sieve, a different choice rule
   (first admissible prime scanning down from √n), binary-searched block ends, and deterministic Miller–Rabin on
   every 4096th certificate. Output `results/check_F.txt`.
+  A second Claude session reran this checker on another machine over the whole range [10^10, 10^17] (256 chunks, 231 min): uncovered = 0, VERIFIED (`results/check_F_second_session.txt`; its block counter overflowed when printing, which does not affect the uncovered count).
 * **Python checks** (`checks/brute_check.py`): F from the definition for small n, the 100 exceptions up to 3·10^5,
   random spot checks in [10^11, 10^17] with Miller–Rabin.
 
